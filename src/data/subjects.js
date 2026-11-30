@@ -2,6 +2,7 @@ import { TOPICS as ICT_TOPICS, QUESTIONS as ICT_RAW } from "./questions.js";
 import { TOPICS as CSC_TOPICS, RAW as CSC_RAW } from "./csc105/questions.js";
 import { NOTES as CSC_NOTES } from "./csc105/notes.js";
 import { TOPICS as ETHICS_TOPICS, RAW as ETHICS_RAW } from "./ethics/questions.js";
+import { TOPICS as ETHF_TOPICS, RAW as ETHF_RAW } from "./ethicsFinals/questions.js";
 import { TOPICS as SE2_TOPICS, RAW as SE2_RAW } from "./csc107/questions.js";
 import { NOTES as SE2_NOTES } from "./csc107/notes.js";
 
@@ -53,6 +54,24 @@ export const SUBJECTS = [
     questions: ETHICS_RAW.map((q, i) => ({
       id: `ethics-${i + 1}`,
       subject: "ethics",
+      topic: q.t,
+      text: q.q,
+      context: q.x ?? null,
+      choices: q.c,
+      explain: [].concat(q.e),
+      steps: [],
+      diagram: null,
+    })),
+  },
+  {
+    id: "ethics-finals",
+    name: "Ethics Finals",
+    short: "Ethics Finals",
+    topics: ETHF_TOPICS,
+    notes: null,
+    questions: ETHF_RAW.map((q, i) => ({
+      id: `ethics-finals-${i + 1}`,
+      subject: "ethics-finals",
       topic: q.t,
       text: q.q,
       context: q.x ?? null,
