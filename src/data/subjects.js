@@ -5,6 +5,7 @@ import { TOPICS as ETHICS_TOPICS, RAW as ETHICS_RAW } from "./ethics/questions.j
 import { TOPICS as ETHF_TOPICS, RAW as ETHF_RAW } from "./ethicsFinals/questions.js";
 import { TOPICS as SE2_TOPICS, RAW as SE2_RAW } from "./csc107/questions.js";
 import { NOTES as SE2_NOTES } from "./csc107/notes.js";
+import { TOPICS as IAS_TOPICS, RAW as IAS_RAW } from "./it107/questions.js";
 
 // Every question is normalized to:
 // { id, subject, topic, text, context?, choices (first is correct), explain: string[], steps: string[], diagram: id | null }
@@ -97,6 +98,24 @@ export const SUBJECTS = [
       explain: [].concat(q.e),
       steps: [],
       diagram: q.d ?? null,
+    })),
+  },
+  {
+    id: "it107",
+    name: "IT 107 Information Assurance and Security",
+    short: "IT 107",
+    topics: IAS_TOPICS,
+    notes: null,
+    questions: IAS_RAW.map((q, i) => ({
+      id: `it107-${i + 1}`,
+      subject: "it107",
+      topic: q.t,
+      text: q.q,
+      context: q.x ?? null,
+      choices: q.c,
+      explain: [].concat(q.e),
+      steps: [],
+      diagram: null,
     })),
   },
 ];
