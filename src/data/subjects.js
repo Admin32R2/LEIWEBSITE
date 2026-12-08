@@ -6,10 +6,12 @@ import { TOPICS as ETHF_TOPICS, RAW as ETHF_RAW } from "./ethicsFinals/questions
 import { TOPICS as SE2_TOPICS, RAW as SE2_RAW } from "./csc107/questions.js";
 import { NOTES as SE2_NOTES } from "./csc107/notes.js";
 import { TOPICS as IAS_TOPICS, RAW as IAS_RAW } from "./it107/questions.js";
+import { TOPICS as CAF_TOPICS, RAW as CAF_RAW } from "./csc105Finals/questions.js";
 
 // Every question is normalized to:
-// { id, subject, topic, text, context?, choices (first is correct), explain: string[], steps: string[], diagram: id | null }
+// { id, subject, topic, text, context?, hint?, choices (first is correct), explain: string[], steps: string[], diagram: id | null }
 // context is an optional short primer shown above the question.
+// hint is optional and stays hidden until the student asks for it.
 
 export const SUBJECTS = [
   {
@@ -115,6 +117,25 @@ export const SUBJECTS = [
       choices: q.c,
       explain: [].concat(q.e),
       steps: [],
+      diagram: null,
+    })),
+  },
+  {
+    id: "csc105-finals",
+    name: "CSC 105 Finals",
+    short: "CSC 105 Finals",
+    topics: CAF_TOPICS,
+    notes: null,
+    questions: CAF_RAW.map((q, i) => ({
+      id: `csc105-finals-${i + 1}`,
+      subject: "csc105-finals",
+      topic: q.t,
+      text: q.q,
+      context: q.x ?? null,
+      hint: q.h ?? null,
+      choices: q.c,
+      explain: [].concat(q.e),
+      steps: q.s ?? [],
       diagram: null,
     })),
   },

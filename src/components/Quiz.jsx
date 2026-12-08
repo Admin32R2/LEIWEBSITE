@@ -55,6 +55,11 @@ export default function Quiz({ session, setSession, onQuit }) {
       onYes: onQuit,
     });
 
+  const showHint = () =>
+    update((s) => ({
+      items: s.items.map((it, i) => (i === s.current ? { ...it, hinted: true } : it)),
+    }));
+
   const toggleFlag = () =>
     update((s) => ({
       items: s.items.map((it, i) => (i === s.current ? { ...it, flagged: !it.flagged } : it)),
@@ -132,6 +137,20 @@ export default function Quiz({ session, setSession, onQuit }) {
           <h2 className="q-text">
             <Rich text={q.text} />
           </h2>
+
+          {q.hint &&
+            (item.hinted || locked ? (
+              <aside className="q-hint">
+                <span className="q-hint-label">Hint</span>
+                <p>
+                  <Rich text={q.hint} />
+                </p>
+              </aside>
+            ) : (
+              <button className="hint-btn" onClick={showHint}>
+                Show hint
+              </button>
+            ))}
 
           <ol className="choices">
             {item.order.map((ci, k) => {
